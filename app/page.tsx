@@ -181,6 +181,11 @@ export default function Home() {
               Open to opportunities · Sydney, AU · Master&apos;s @ Macquarie
             </div>
 
+            {/* Name */}
+            <p className="font-sans text-xl sm:text-2xl font-light text-[#888888] mb-5 tracking-tight">
+              Hasan Mohammod Tanzir<span className="text-[#F97316]">.</span>
+            </p>
+
             {/* Headline */}
             <h1 className="font-sans font-black leading-[0.9] tracking-tighter mb-8">
               <span className="block text-[clamp(3.5rem,10vw,8rem)] text-[#FAFAFA]">
