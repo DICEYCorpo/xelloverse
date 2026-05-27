@@ -14,7 +14,11 @@
       "Bash(curl -s http://localhost:3000)",
       "Bash(mkdir -p \"/Users/tanzirhasan/Upwork/My Portfolio/.claude\")",
       "mcp__Claude_Preview__preview_start",
-      "Bash(pkill -f \"next dev\")"
+      "Bash(pkill -f \"next dev\")",
+      "WebFetch(domain:lukebaffait.fr)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__computer"
     ]
   }
 }

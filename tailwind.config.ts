@@ -10,15 +10,15 @@ const config: Config = {
     extend: {
       colors: {
         xello: {
-          bg: "#0B0B0F",
-          card: "#141418",
-          border: "#1E1E26",
-          purple: "#8B5CF6",
-          cyan: "#06B6D4",
-          text: "#F1F5F9",
-          muted: "#64748B",
-          "purple-dim": "#5B21B6",
-          "cyan-dim": "#0891B2",
+          bg: "#080808",
+          card: "#0E0E0E",
+          border: "#1C1C1C",
+          orange: "#F97316",
+          "orange-bright": "#FB923C",
+          "orange-dim": "#EA580C",
+          text: "#FAFAFA",
+          muted: "#5A5A5A",
+          "muted-light": "#888888",
         },
       },
       fontFamily: {
@@ -26,18 +26,30 @@ const config: Config = {
         sans: ["'Inter'", "sans-serif"],
       },
       animation: {
-        "fade-in": "fadeIn 0.6s ease-out forwards",
-        "slide-up": "slideUp 0.5s ease-out forwards",
-        "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        blink: "blink 1s step-end infinite",
+        "float-orb": "floatOrb 10s ease-in-out infinite",
+        "float-orb-2": "floatOrb2 14s ease-in-out infinite",
+        marquee: "marquee 30s linear infinite",
+        "fade-up": "fadeUp 0.8s ease-out forwards",
+        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        blink: "blink 1.2s step-end infinite",
       },
       keyframes: {
-        fadeIn: {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
+        floatOrb: {
+          "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
+          "33%": { transform: "translate(40px, -30px) scale(1.08)" },
+          "66%": { transform: "translate(-25px, 20px) scale(0.94)" },
         },
-        slideUp: {
-          from: { opacity: "0", transform: "translateY(20px)" },
+        floatOrb2: {
+          "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
+          "40%": { transform: "translate(-35px, 25px) scale(1.06)" },
+          "70%": { transform: "translate(20px, -20px) scale(0.96)" },
+        },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        fadeUp: {
+          from: { opacity: "0", transform: "translateY(28px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
         blink: {

@@ -1,68 +1,66 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
+import {
+  LinkedInIcon, UpworkIcon, InstagramIcon,
+  ArrowUpRightIcon, NetworkIcon, CpuIcon, CloudIcon, ZapIcon,
+} from "@/components/Icons";
 
-const ChatWidget = dynamic(() => import("@/components/ChatWidget"), {
-  ssr: false,
-});
+const ChatWidget = dynamic(() => import("@/components/ChatWidget"), { ssr: false });
 
 const skills = [
   {
     category: "AI & Agents",
+    icon: NetworkIcon,
     items: ["LangChain", "LangGraph", "Multi-agent systems", "RAG pipelines", "Vector databases", "Prompt engineering"],
-    color: "purple",
   },
   {
     category: "LLM APIs",
+    icon: CpuIcon,
     items: ["Anthropic Claude API", "OpenAI Assistants API", "Ollama", "Hugging Face", "Open Router"],
-    color: "cyan",
   },
   {
     category: "Backend & Cloud",
+    icon: CloudIcon,
     items: ["Python", "FastAPI", "GCP (Cloud Run, Functions)", "AWS (EC2, GPU)", "Docker", "CI/CD"],
-    color: "purple",
   },
   {
     category: "Automation",
+    icon: ZapIcon,
     items: ["Zapier", "Make", "N8N", "HubSpot", "API integrations", "Web scraping"],
-    color: "cyan",
   },
 ];
 
 const projects = [
   {
     title: "Diamond Swing AI",
-    description:
-      "AI-powered swing trading analysis tool. Processes financial market data with LLMs to generate trade signals and risk assessments.",
+    description: "AI-powered swing trading analysis tool. Processes financial market data with LLMs to generate trade signals and risk assessments.",
     tags: ["Python", "LLMs", "FastAPI", "Docker"],
     link: "https://github.com/DICEYCorpo/diamond-swing-ai",
-    status: "open source",
+    badge: "open source",
   },
   {
     title: "Tender & RFP Automation",
-    description:
-      "Full-stack SaaS platform that automates tender and RFP workflows for enterprises. LLM-powered draft generation and review.",
+    description: "Full-stack SaaS platform automating enterprise tender workflows. LLM-powered draft generation and review for Sequesto BV.",
     tags: ["Python", "LangChain", "GCP", "CI/CD"],
     link: null,
-    status: "confidential",
+    badge: "confidential",
     company: "Sequesto BV",
   },
   {
     title: "AI Cold Calling System",
-    description:
-      "Scripted AI voice calling system for sales automation. Delivered a 45% increase in client conversion rate.",
+    description: "Scripted AI voice calling system for sales automation. Delivered a 45% increase in client conversion rate.",
     tags: ["Python", "OpenAI", "Prompt Engineering"],
     link: null,
-    status: "confidential",
+    badge: "confidential",
   },
   {
     title: "Multi-Agent & RAG Systems",
-    description:
-      "80+ automation and AI agent projects on Upwork — RAG pipelines, LangChain integrations, agentic workflow automation, AI chatbots.",
+    description: "80+ automation and AI agent projects on Upwork — RAG pipelines, LangChain integrations, agentic workflow automation, AI chatbots.",
     tags: ["LangGraph", "RAG", "Zapier/Make/N8N"],
     link: null,
-    status: "various",
+    badge: "various",
   },
 ];
 
@@ -73,166 +71,244 @@ const stats = [
   { label: "Students Taught", value: "200+" },
 ];
 
+const experience = [
+  {
+    role: "Fullstack + AI Developer",
+    company: "Sequesto BV",
+    period: "Feb – Dec 2025",
+    desc: "Belgian SaaS startup automating enterprise tender and RFP workflows. Owned features end-to-end on Python backend + frontend, integrated LLMs, deployed on GCP.",
+  },
+  {
+    role: "Software Engineer",
+    company: "VRSEN AI",
+    period: "Jul – Dec 2024",
+    desc: "Integrated OpenAI Assistants API into production — cut hallucination rates ~40%. Led AI dev team, managed delivery timelines, all projects shipped on schedule.",
+  },
+  {
+    role: "AI Agent & Automation Specialist",
+    company: "Upwork (Freelance)",
+    period: "Jan 2022 – Present",
+    desc: "Top-rated freelancer, 80+ projects, $70K+ revenue. Multi-agent systems, RAG pipelines, LangChain/LangGraph, automation workflows, AI chatbots.",
+  },
+];
+
+const marqueeItems = [
+  "AI Engineer", "LangChain", "LangGraph", "RAG Pipelines", "Multi-agent Systems",
+  "FastAPI", "Python", "GCP", "Docker", "Prompt Engineering", "N8N", "Zapier",
+  "OpenAI API", "Claude API", "Vector Databases", "CI/CD", "Top-rated on Upwork",
+];
+
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
+  const cursorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const cursor = cursorRef.current;
+    const handleMove = (e: MouseEvent) => {
+      if (cursor) {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      }
+    };
+    window.addEventListener("mousemove", handleMove);
+    return () => window.removeEventListener("mousemove", handleMove);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("is-visible");
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll("[data-animate]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <main className="relative min-h-screen bg-[#0B0B0F] text-[#F1F5F9] overflow-x-hidden">
-      {/* Background stars */}
-      <div className="stars" />
+    <main className="relative min-h-screen bg-[#080808] text-[#FAFAFA] overflow-x-hidden">
+      {/* Noise + grid overlays */}
+      <div className="noise" />
+      <div className="grid-texture" />
 
-      {/* Glow orbs */}
-      <div
-        className="glow-orb w-[500px] h-[500px] bg-purple-600/10 -top-32 -left-32"
-        style={{ position: "fixed" }}
-      />
-      <div
-        className="glow-orb w-[400px] h-[400px] bg-cyan-500/8 top-1/2 -right-48"
-        style={{ position: "fixed" }}
-      />
+      {/* Cursor glow */}
+      <div ref={cursorRef} className="cursor-glow" />
 
       <div className="relative z-10">
-        {/* NAV */}
-        <nav className="fixed top-0 left-0 right-0 z-40 px-6 py-4 flex items-center justify-between backdrop-blur-md bg-[#0B0B0F]/70 border-b border-[#1E1E26]/50">
-          <span className="font-mono text-sm font-semibold bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+        {/* ── NAV ── */}
+        <nav className="fixed top-0 left-0 right-0 z-40 px-6 sm:px-10 py-5 flex items-center justify-between backdrop-blur-md bg-[#080808]/60 border-b border-[#1C1C1C]/60">
+          <span className="font-mono text-sm font-semibold tracking-tight text-[#FAFAFA]">
             xelloverse
           </span>
-          <div className="flex items-center gap-4">
-            <a
-              href="#projects"
-              className="text-xs text-[#64748B] hover:text-white transition-colors hidden sm:block"
-            >
-              projects
-            </a>
-            <a
-              href="#skills"
-              className="text-xs text-[#64748B] hover:text-white transition-colors hidden sm:block"
-            >
-              skills
-            </a>
+          <div className="flex items-center gap-5">
+            <a href="#projects" className="text-xs text-[#5A5A5A] hover:text-[#FAFAFA] transition-colors hidden sm:block">projects</a>
+            <a href="#skills" className="text-xs text-[#5A5A5A] hover:text-[#FAFAFA] transition-colors hidden sm:block">skills</a>
+            <a href="#experience" className="text-xs text-[#5A5A5A] hover:text-[#FAFAFA] transition-colors hidden sm:block">experience</a>
             <a
               href="https://linkedin.com/in/tanzir1738"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-[#64748B] hover:text-white transition-colors hidden sm:block"
+              target="_blank" rel="noopener noreferrer"
+              className="text-[#5A5A5A] hover:text-[#FAFAFA] transition-colors hidden sm:flex items-center gap-1.5 text-xs"
             >
-              linkedin ↗
+              <LinkedInIcon size={13} /> linkedin
             </a>
             <button
               onClick={() => setChatOpen(true)}
-              className="text-xs bg-gradient-to-r from-purple-600 to-cyan-500 text-white px-3 py-1.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
+              className="text-xs bg-[#F97316] hover:bg-[#FB923C] text-black font-semibold px-4 py-2 rounded-lg transition-colors"
             >
               Interview me
             </button>
           </div>
         </nav>
 
-        {/* HERO */}
-        <section className="min-h-screen flex items-center justify-center px-6 pt-20">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-[#141418] border border-[#1E1E26] rounded-full px-4 py-1.5 text-xs text-[#A78BFA] mb-8">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse-slow" />
-              Open to opportunities · Sydney, AU
+        {/* ── HERO ── */}
+        <section className="relative min-h-screen flex flex-col justify-center px-6 sm:px-10 pt-24 pb-16 overflow-hidden">
+          {/* Orange glow blobs */}
+          <div
+            className="glow-orb absolute w-[700px] h-[700px] bg-[#F97316]/12 animate-float-orb"
+            style={{ top: "5%", right: "-10%" }}
+          />
+          <div
+            className="glow-orb absolute w-[400px] h-[400px] bg-[#EA580C]/8 animate-float-orb-2"
+            style={{ bottom: "10%", left: "-5%" }}
+          />
+
+          <div className="max-w-5xl mx-auto w-full">
+            {/* Status pill */}
+            <div className="inline-flex items-center gap-2 border border-[#1C1C1C] rounded-full px-4 py-1.5 text-xs text-[#5A5A5A] mb-10">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] animate-pulse-slow" />
+              Open to opportunities · Sydney, AU · Master&apos;s @ Macquarie
             </div>
 
-            <h1 className="text-4xl sm:text-6xl font-bold leading-tight mb-4">
-              <span className="text-white">AI Engineer</span>
-              <br />
-              <span className="bg-gradient-to-r from-purple-400 via-purple-300 to-cyan-400 bg-clip-text text-transparent">
+            {/* Headline */}
+            <h1 className="font-sans font-black leading-[0.9] tracking-tighter mb-8">
+              <span className="block text-[clamp(3.5rem,10vw,8rem)] text-[#FAFAFA]">
+                AI Engineer
+              </span>
+              <span className="block text-[clamp(3.5rem,10vw,8rem)] orange-text">
                 that ships.
               </span>
             </h1>
 
-            <p className="text-[#94A3B8] text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
-              I build AI agents, RAG pipelines, and automation systems — things that actually work in production.
-              {" "}
-              <span className="text-white">80+ projects delivered, $70K+ on Upwork.</span>
+            <p className="text-[#5A5A5A] text-base sm:text-lg max-w-lg leading-relaxed mb-10">
+              I build AI agents, RAG pipelines, and automation systems that work in production.{" "}
+              <span className="text-[#888888]">80+ projects delivered. $70K+ on Upwork.</span>
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => setChatOpen(true)}
-                className="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity text-sm"
+                className="flex items-center gap-2 bg-[#F97316] hover:bg-[#FB923C] text-black font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
               >
-                Interview me — see if I&apos;m the fit →
+                Interview me — see if I&apos;m the fit
+                <ArrowUpRightIcon size={15} />
               </button>
               <a
-                href="https://linkedin.com/in/tanzir1738"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto bg-[#141418] border border-[#1E1E26] text-white font-semibold px-6 py-3 rounded-xl hover:border-[#2D2D3A] transition-colors text-sm text-center"
+                href="https://www.upwork.com/freelancers/~01b2deaedfeedbf200"
+                target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-[#0E0E0E] border border-[#1C1C1C] hover:border-[#F97316]/30 text-[#FAFAFA] font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
               >
-                LinkedIn ↗
+                <UpworkIcon size={14} /> Upwork profile
+              </a>
+              <a
+                href="https://linkedin.com/in/tanzir1738"
+                target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-[#0E0E0E] border border-[#1C1C1C] hover:border-[#F97316]/30 text-[#FAFAFA] font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
+              >
+                <LinkedInIcon size={14} /> LinkedIn
               </a>
             </div>
           </div>
         </section>
 
-        {/* STATS */}
-        <section className="py-12 px-6">
-          <div className="max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {stats.map((stat) => (
+        {/* ── MARQUEE ── */}
+        <div className="relative overflow-hidden border-y border-[#1C1C1C] py-4">
+          <div className="marquee-track animate-marquee">
+            {[...marqueeItems, ...marqueeItems].map((item, i) => (
+              <span key={i} className="mx-6 text-xs font-mono text-[#3A3A3A] uppercase tracking-widest whitespace-nowrap">
+                {item} <span className="text-[#F97316] mx-6">·</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* ── STATS ── */}
+        <section className="py-16 px-6 sm:px-10">
+          <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#1C1C1C]">
+            {stats.map((stat, i) => (
               <div
                 key={stat.label}
-                className="bg-[#141418] border border-[#1E1E26] rounded-xl p-4 text-center"
+                data-animate data-delay={String(i + 1)}
+                className="bg-[#080808] px-6 py-8 text-center"
               >
-                <p className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                  {stat.value}
-                </p>
-                <p className="text-xs text-[#64748B] mt-1">{stat.label}</p>
+                <p className="text-3xl sm:text-4xl font-black orange-text mb-1">{stat.value}</p>
+                <p className="text-xs text-[#5A5A5A] font-mono">{stat.label}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* ABOUT */}
-        <section className="py-16 px-6">
-          <div className="max-w-3xl mx-auto">
-            <div className="bg-[#141418] border border-[#1E1E26] rounded-2xl p-6 sm:p-8">
-              <p className="font-mono text-xs text-[#64748B] mb-4">// about</p>
-              <div className="space-y-3 text-[#CBD5E1] leading-relaxed">
-                <p>
-                  I&apos;m Tanzir — an AI automation engineer based in Sydney, currently doing my Master&apos;s in
-                  AI at Macquarie University. I&apos;ve been freelancing on Upwork since 2022, building AI agents
-                  and automation systems for clients worldwide.
-                </p>
-                <p>
-                  Most recently at{" "}
-                  <span className="text-white font-medium">Sequesto BV</span> (Belgium), where I built full-stack
-                  features for a SaaS platform automating enterprise tender workflows. Before that at{" "}
-                  <span className="text-white font-medium">VRSEN AI</span>, where I cut hallucination rates by
-                  ~40% with a production OpenAI Assistants integration.
-                </p>
-                <p>
-                  I like mechanical watches, mechanical keyboards, and systems that don&apos;t break at 2am.
-                </p>
+        {/* ── ABOUT ── */}
+        <section className="py-16 px-6 sm:px-10">
+          <div className="max-w-5xl mx-auto">
+            <div data-animate className="border border-[#1C1C1C] rounded-2xl p-8 sm:p-10 bg-[#0E0E0E]">
+              <p className="font-mono text-xs text-[#F97316] mb-6">// about</p>
+              <div className="grid sm:grid-cols-2 gap-8 text-[#888888] leading-relaxed text-sm sm:text-base">
+                <div className="space-y-4">
+                  <p>
+                    I&apos;m <span className="text-[#FAFAFA] font-medium">Tanzir</span> — an AI automation engineer
+                    based in Sydney, currently doing my Master&apos;s in AI at Macquarie University.
+                    Freelancing on Upwork since 2022, building agents and automation systems for clients worldwide.
+                  </p>
+                  <p>
+                    Most recently at <span className="text-[#FAFAFA]">Sequesto BV</span> (Belgium), building a
+                    SaaS platform automating enterprise tender workflows. Before that at{" "}
+                    <span className="text-[#FAFAFA]">VRSEN AI</span>, where I cut hallucination rates ~40% with a
+                    production OpenAI Assistants integration.
+                  </p>
+                </div>
+                <div className="space-y-4">
+                  <p>
+                    I have a{" "}
+                    <span className="text-[#FAFAFA]">publication in review</span> on natural language generation
+                    techniques, was runner-up at the Banglalink Hackathon 2024, and taught Python and web dev to 200+
+                    students as a senior instructor at Codingal.
+                  </p>
+                  <p>
+                    I like <span className="text-[#F97316]">mechanical watches</span>,{" "}
+                    <span className="text-[#F97316]">mechanical keyboards</span>, and systems that don&apos;t break at 2am.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SKILLS */}
-        <section id="skills" className="py-16 px-6">
-          <div className="max-w-3xl mx-auto">
-            <p className="font-mono text-xs text-[#64748B] mb-6">// skills</p>
+        {/* ── SKILLS ── */}
+        <section id="skills" className="py-16 px-6 sm:px-10">
+          <div className="max-w-5xl mx-auto">
+            <p className="font-mono text-xs text-[#F97316] mb-8">// skills</p>
             <div className="grid sm:grid-cols-2 gap-4">
-              {skills.map((group) => (
+              {skills.map((group, i) => (
                 <div
                   key={group.category}
-                  className="bg-[#141418] border border-[#1E1E26] rounded-xl p-5 hover:border-[#2D2D3A] transition-colors"
+                  data-animate data-delay={String(i + 1)}
+                  className="card-lift border border-[#1C1C1C] rounded-xl p-6 bg-[#0E0E0E]"
                 >
-                  <h3
-                    className={`text-xs font-semibold mb-3 ${
-                      group.color === "purple" ? "text-purple-400" : "text-cyan-400"
-                    }`}
-                  >
-                    {group.category}
-                  </h3>
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <span className="text-[#F97316]">
+                      <group.icon size={15} />
+                    </span>
+                    <h3 className="text-xs font-semibold text-[#FAFAFA] tracking-wide uppercase">
+                      {group.category}
+                    </h3>
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className="text-xs bg-[#0B0B0F] border border-[#1E1E26] text-[#94A3B8] px-2.5 py-1 rounded-lg"
+                        className="text-xs bg-[#080808] border border-[#1C1C1C] text-[#888888] px-2.5 py-1 rounded-lg"
                       >
                         {item}
                       </span>
@@ -244,47 +320,41 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PROJECTS */}
-        <section id="projects" className="py-16 px-6">
-          <div className="max-w-3xl mx-auto">
-            <p className="font-mono text-xs text-[#64748B] mb-6">// projects</p>
+        {/* ── PROJECTS ── */}
+        <section id="projects" className="py-16 px-6 sm:px-10">
+          <div className="max-w-5xl mx-auto">
+            <p className="font-mono text-xs text-[#F97316] mb-8">// projects</p>
             <div className="grid sm:grid-cols-2 gap-4">
-              {projects.map((project) => (
+              {projects.map((project, i) => (
                 <div
                   key={project.title}
-                  className="bg-[#141418] border border-[#1E1E26] rounded-xl p-5 hover:border-purple-500/30 transition-colors group flex flex-col"
+                  data-animate data-delay={String(i % 2 + 1)}
+                  className="card-lift border border-[#1C1C1C] rounded-xl p-6 bg-[#0E0E0E] flex flex-col group"
                 >
-                  <div className="flex items-start justify-between mb-2">
-                    <h3 className="text-sm font-semibold text-white group-hover:text-purple-300 transition-colors">
+                  <div className="flex items-start justify-between mb-3">
+                    <h3 className="text-sm font-semibold text-[#FAFAFA] group-hover:text-[#F97316] transition-colors">
                       {project.title}
                     </h3>
-                    <div className="flex items-center gap-2 flex-shrink-0 ml-2">
+                    <div className="flex items-center gap-2 ml-3 flex-shrink-0">
                       {project.company && (
-                        <span className="text-xs text-cyan-400/70 hidden sm:block">{project.company}</span>
+                        <span className="text-xs text-[#5A5A5A] hidden sm:block">{project.company}</span>
                       )}
-                      <span
-                        className={`text-xs px-2 py-0.5 rounded-full border ${
-                          project.status === "open source"
-                            ? "text-green-400 border-green-400/30 bg-green-400/10"
-                            : project.status === "confidential"
-                            ? "text-yellow-400/70 border-yellow-400/20 bg-yellow-400/5"
-                            : "text-[#64748B] border-[#1E1E26]"
-                        }`}
-                      >
-                        {project.status}
+                      <span className={`text-xs px-2 py-0.5 rounded-full border font-mono ${
+                        project.badge === "open source"
+                          ? "text-[#F97316] border-[#F97316]/25 bg-[#F97316]/8"
+                          : project.badge === "confidential"
+                          ? "text-[#888888] border-[#1C1C1C]"
+                          : "text-[#5A5A5A] border-[#1C1C1C]"
+                      }`}>
+                        {project.badge}
                       </span>
                     </div>
                   </div>
-                  <p className="text-xs text-[#94A3B8] leading-relaxed mb-4 flex-1">
-                    {project.description}
-                  </p>
+                  <p className="text-xs text-[#888888] leading-relaxed mb-5 flex-1">{project.description}</p>
                   <div className="flex items-center justify-between">
                     <div className="flex flex-wrap gap-1.5">
                       {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs text-purple-400/70 bg-purple-400/5 border border-purple-400/10 px-2 py-0.5 rounded"
-                        >
+                        <span key={tag} className="text-xs text-[#F97316]/60 bg-[#F97316]/5 border border-[#F97316]/10 px-2 py-0.5 rounded font-mono">
                           {tag}
                         </span>
                       ))}
@@ -292,11 +362,10 @@ export default function Home() {
                     {project.link && (
                       <a
                         href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-[#64748B] hover:text-cyan-400 transition-colors ml-2 flex-shrink-0"
+                        target="_blank" rel="noopener noreferrer"
+                        className="flex items-center gap-1 text-xs text-[#5A5A5A] hover:text-[#F97316] transition-colors ml-2 flex-shrink-0"
                       >
-                        github ↗
+                        github <ArrowUpRightIcon size={11} />
                       </a>
                     )}
                   </div>
@@ -306,66 +375,94 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CTA BANNER */}
-        <section className="py-20 px-6">
-          <div className="max-w-3xl mx-auto">
-            <div className="relative bg-gradient-to-r from-purple-600/20 to-cyan-500/10 border border-purple-500/20 rounded-2xl p-8 sm:p-10 text-center overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 to-transparent" />
+        {/* ── EXPERIENCE ── */}
+        <section id="experience" className="py-16 px-6 sm:px-10">
+          <div className="max-w-5xl mx-auto">
+            <p className="font-mono text-xs text-[#F97316] mb-8">// experience</p>
+            <div className="space-y-px bg-[#1C1C1C] rounded-2xl overflow-hidden">
+              {experience.map((job, i) => (
+                <div
+                  key={job.company}
+                  data-animate data-delay={String(i + 1)}
+                  className="bg-[#0E0E0E] p-6 sm:p-8 hover:bg-[#111111] transition-colors group"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                      <span className="text-sm font-semibold text-[#FAFAFA] group-hover:text-[#F97316] transition-colors">
+                        {job.role}
+                      </span>
+                      <span className="text-sm text-[#5A5A5A] mx-2">@</span>
+                      <span className="text-sm text-[#888888]">{job.company}</span>
+                    </div>
+                    <span className="font-mono text-xs text-[#5A5A5A] flex-shrink-0">{job.period}</span>
+                  </div>
+                  <p className="text-xs text-[#888888] leading-relaxed">{job.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── CTA ── */}
+        <section className="py-20 px-6 sm:px-10">
+          <div className="max-w-5xl mx-auto">
+            <div
+              data-animate
+              className="relative border border-[#F97316]/15 rounded-2xl p-10 sm:p-14 text-center overflow-hidden bg-[#0E0E0E]"
+            >
+              {/* Inner orange glow */}
+              <div
+                className="glow-orb absolute w-[500px] h-[300px] bg-[#F97316]/10 -top-10 left-1/2 -translate-x-1/2"
+                style={{ filter: "blur(80px)" }}
+              />
               <div className="relative z-10">
-                <p className="font-mono text-xs text-purple-400 mb-3">// let&apos;s work together</p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
-                  Not sure if I&apos;m the right fit?
+                <p className="font-mono text-xs text-[#F97316] mb-4">// let&apos;s work together</p>
+                <h2 className="text-3xl sm:text-5xl font-black text-[#FAFAFA] mb-4 tracking-tight">
+                  Not sure if I&apos;m<br />the right fit?
                 </h2>
-                <p className="text-[#94A3B8] mb-6 text-sm sm:text-base">
-                  Don&apos;t guess — interview me. The AI version of me can answer your questions about my skills,
+                <p className="text-[#888888] mb-8 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
+                  Don&apos;t guess. The AI version of me can answer anything about my skills,
                   experience, and whether I&apos;d be a good match for your role or project.
                 </p>
                 <button
                   onClick={() => setChatOpen(true)}
-                  className="bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity text-sm"
+                  className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#FB923C] text-black font-bold px-8 py-4 rounded-xl transition-colors text-sm"
                 >
-                  Start the interview →
+                  Start the interview <ArrowUpRightIcon size={15} />
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* FOOTER */}
-        <footer className="py-8 px-6 border-t border-[#1E1E26]">
-          <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="font-mono text-xs text-[#64748B]">
-              © 2025 Tanzir · xelloverse
-            </span>
-            <div className="flex items-center gap-4 text-xs text-[#64748B]">
-              <a
-                href="mailto:mqreaper8@gmail.com"
-                className="hover:text-white transition-colors"
-              >
+        {/* ── FOOTER ── */}
+        <footer className="py-10 px-6 sm:px-10 border-t border-[#1C1C1C]">
+          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div>
+              <span className="font-mono text-xs text-[#5A5A5A]">© 2026 Tanzir · xelloverse</span>
+              <span className="mx-3 text-[#1C1C1C]">|</span>
+              <a href="mailto:mqreaper8@gmail.com" className="font-mono text-xs text-[#5A5A5A] hover:text-[#F97316] transition-colors">
                 mqreaper8@gmail.com
               </a>
-              <a
-                href="https://linkedin.com/in/tanzir1738"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                linkedin ↗
+            </div>
+            <div className="flex items-center gap-5">
+              <a href="https://linkedin.com/in/tanzir1738" target="_blank" rel="noopener noreferrer"
+                className="text-[#5A5A5A] hover:text-[#F97316] transition-colors">
+                <LinkedInIcon size={17} />
               </a>
-              <a
-                href="https://instagram.com/xelloverse"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                @xelloverse ↗
+              <a href="https://www.upwork.com/freelancers/~01b2deaedfeedbf200" target="_blank" rel="noopener noreferrer"
+                className="text-[#5A5A5A] hover:text-[#F97316] transition-colors">
+                <UpworkIcon size={17} />
+              </a>
+              <a href="https://www.instagram.com/xelloverse_" target="_blank" rel="noopener noreferrer"
+                className="text-[#5A5A5A] hover:text-[#F97316] transition-colors">
+                <InstagramIcon size={17} />
               </a>
             </div>
           </div>
         </footer>
       </div>
 
-      {/* Chat Widget */}
       {chatOpen && <ChatWidget onClose={() => setChatOpen(false)} />}
     </main>
   );
