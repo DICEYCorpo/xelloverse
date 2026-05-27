@@ -230,7 +230,7 @@ export default function Home() {
           </div>{/* end left col */}
 
             {/* ── Right: photo ── */}
-            <div className="relative hidden lg:block">
+            <div className="relative w-full lg:block">
               {/* Outer orange glow matching the horizon */}
               <div className="absolute -inset-3 rounded-2xl bg-[#F97316]/8 blur-2xl" />
 
@@ -239,13 +239,15 @@ export default function Home() {
                 <img
                   src="/hero.jpeg"
                   alt="Tanzir at sunset"
-                  className="w-full h-[520px] object-cover object-center"
+                  className="w-full object-cover object-center h-[260px] sm:h-[360px] lg:h-[520px]"
                   style={{ objectPosition: "center 30%" }}
                 />
-                {/* Left-edge fade — blends into bg */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/30 to-transparent pointer-events-none" />
+                {/* Left-edge fade — blends into bg (desktop only) */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/20 to-transparent pointer-events-none hidden lg:block" />
+                {/* Top fade for mobile — blends into text above */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-transparent pointer-events-none lg:hidden" />
                 {/* Bottom dark fade */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/60 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/70 via-transparent to-transparent pointer-events-none" />
                 {/* Subtle orange tint at the bottom to match the horizon */}
                 <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F97316]/12 to-transparent pointer-events-none" />
               </div>
