@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pandoc \"/Users/tanzirhasan/Documents/CV IT/Hasan Mohammod Tanzir CV v2.docx\" -o /tmp/tanzir_cv.md)",
+      "Read(//tmp/**)",
+      "Bash(gh repo *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --yes)",
+      "Bash(npx create-next-app@14 . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --yes)",
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(mkdir -p \"/Users/tanzirhasan/Upwork/My Portfolio/.claude\")",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(pkill -f \"next dev\")"
+    ]
+  }
+}
