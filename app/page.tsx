@@ -164,54 +164,57 @@ export default function Home() {
 
         {/* ── HERO ── */}
         <section className="relative min-h-screen flex flex-col justify-center px-6 sm:px-10 pt-24 pb-16 overflow-hidden">
-          {/* Orange glow blobs */}
+          {/* Orange glow blobs — reduced since photo provides ambient orange */}
           <div
-            className="glow-orb absolute w-[700px] h-[700px] bg-[#F97316]/12 animate-float-orb"
+            className="glow-orb absolute w-[500px] h-[500px] bg-[#F97316]/8 animate-float-orb"
             style={{ top: "5%", right: "-10%" }}
           />
           <div
-            className="glow-orb absolute w-[400px] h-[400px] bg-[#EA580C]/8 animate-float-orb-2"
+            className="glow-orb absolute w-[300px] h-[300px] bg-[#EA580C]/6 animate-float-orb-2"
             style={{ bottom: "10%", left: "-5%" }}
           />
 
-          <div className="max-w-5xl mx-auto w-full">
-            {/* Status pill */}
-            <div className="inline-flex items-center gap-2 border border-[#1C1C1C] rounded-full px-4 py-1.5 text-xs text-[#5A5A5A] mb-10">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] animate-pulse-slow" />
-              Open to opportunities · Sydney, AU · Master&apos;s @ Macquarie
-            </div>
+          <div className="max-w-5xl mx-auto w-full grid lg:grid-cols-[1fr_420px] gap-12 lg:gap-16 items-center">
 
-            {/* Name */}
-            <p className="font-sans text-xl sm:text-2xl font-light text-[#888888] mb-5 tracking-tight">
-              Hasan Mohammod Tanzir<span className="text-[#F97316]">.</span>
-            </p>
+            {/* ── Left: text ── */}
+            <div>
+              {/* Status pill */}
+              <div className="inline-flex items-center gap-2 border border-[#1C1C1C] rounded-full px-4 py-1.5 text-xs text-[#5A5A5A] mb-10">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] animate-pulse-slow" />
+                Open to opportunities · Sydney, AU · Master&apos;s @ Macquarie
+              </div>
 
-            {/* Headline */}
-            <h1 className="font-sans font-black leading-[0.9] tracking-tighter mb-8">
-              <span className="block text-[clamp(3.5rem,10vw,8rem)] text-[#FAFAFA]">
-                AI Engineer
-              </span>
-              <span className="block text-[clamp(3.5rem,10vw,8rem)] orange-text">
-                that ships.
-              </span>
-            </h1>
+              {/* Name */}
+              <p className="font-sans text-xl sm:text-2xl font-light text-[#888888] mb-5 tracking-tight">
+                Hasan Mohammod Tanzir<span className="text-[#F97316]">.</span>
+              </p>
 
-            <p className="text-[#5A5A5A] text-base sm:text-lg max-w-lg leading-relaxed mb-10">
-              I build AI agents, RAG pipelines, and automation systems that work in production.{" "}
-              <span className="text-[#888888]">80+ projects delivered. $70K+ on Upwork.</span>
-            </p>
+              {/* Headline */}
+              <h1 className="font-sans font-black leading-[0.9] tracking-tighter mb-8">
+                <span className="block text-[clamp(3rem,8vw,6rem)] text-[#FAFAFA]">
+                  AI Engineer
+                </span>
+                <span className="block text-[clamp(3rem,8vw,6rem)] orange-text">
+                  that ships.
+                </span>
+              </h1>
 
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={() => setChatOpen(true)}
-                className="flex items-center gap-2 bg-[#F97316] hover:bg-[#FB923C] text-black font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
-              >
-                Interview me — see if I&apos;m the fit
-                <ArrowUpRightIcon size={15} />
-              </button>
-              <a
-                href="https://www.upwork.com/freelancers/~01b2deaedfeedbf200"
-                target="_blank" rel="noopener noreferrer"
+              <p className="text-[#5A5A5A] text-base sm:text-lg max-w-lg leading-relaxed mb-10">
+                I build AI agents, RAG pipelines, and automation systems that work in production.{" "}
+                <span className="text-[#888888]">80+ projects delivered. $70K+ on Upwork.</span>
+              </p>
+
+              <div className="flex flex-wrap gap-3">
+                <button
+                  onClick={() => setChatOpen(true)}
+                  className="flex items-center gap-2 bg-[#F97316] hover:bg-[#FB923C] text-black font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
+                >
+                  Interview me — see if I&apos;m the fit
+                  <ArrowUpRightIcon size={15} />
+                </button>
+                <a
+                  href="https://www.upwork.com/freelancers/~01b2deaedfeedbf200"
+                  target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-[#0E0E0E] border border-[#1C1C1C] hover:border-[#F97316]/30 text-[#FAFAFA] font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
               >
                 <UpworkIcon size={14} /> Upwork profile
@@ -224,7 +227,35 @@ export default function Home() {
                 <LinkedInIcon size={14} /> LinkedIn
               </a>
             </div>
-          </div>
+          </div>{/* end left col */}
+
+            {/* ── Right: photo ── */}
+            <div className="relative hidden lg:block">
+              {/* Outer orange glow matching the horizon */}
+              <div className="absolute -inset-3 rounded-2xl bg-[#F97316]/8 blur-2xl" />
+
+              <div className="relative rounded-2xl overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/hero.jpeg"
+                  alt="Tanzir at sunset"
+                  className="w-full h-[520px] object-cover object-center"
+                  style={{ objectPosition: "center 30%" }}
+                />
+                {/* Left-edge fade — blends into bg */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/30 to-transparent pointer-events-none" />
+                {/* Bottom dark fade */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/60 via-transparent to-transparent pointer-events-none" />
+                {/* Subtle orange tint at the bottom to match the horizon */}
+                <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F97316]/12 to-transparent pointer-events-none" />
+              </div>
+
+              {/* Corner accent */}
+              <div className="absolute top-3 right-3 w-1.5 h-1.5 rounded-full bg-[#F97316]" />
+              <div className="absolute bottom-3 left-3 font-mono text-[10px] text-[#F97316]/40 select-none">xelloverse</div>
+            </div>
+
+          </div>{/* end grid */}
         </section>
 
         {/* ── MARQUEE ── */}

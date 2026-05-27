@@ -18,7 +18,9 @@
       "WebFetch(domain:lukebaffait.fr)",
       "mcp__Claude_in_Chrome__tabs_context_mcp",
       "mcp__Claude_in_Chrome__navigate",
-      "mcp__Claude_in_Chrome__computer"
+      "mcp__Claude_in_Chrome__computer",
+      "Bash(ls ~/Downloads/*.jpg ~/Downloads/*.jpeg ~/Downloads/*.png 2>/dev/null | tail -10 && ls ~/Desktop/*.jpg ~/Desktop/*.jpeg ~/Desktop/*.png 2>/dev/null | tail -5)",
+      "Bash(xargs ls -lt)"
     ]
   }
 }
