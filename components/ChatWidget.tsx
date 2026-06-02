@@ -61,6 +61,14 @@ export default function ChatWidget({ onClose }: ChatWidgetProps) {
       return;
     }
     setLeadError("");
+
+    // Fire-and-forget lead notification — never blocks the chat
+    fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: lead.name, email: lead.email, context: lead.context }),
+    }).catch(() => {});
+
     const opener: Message = { role: "user", content: `Hi, I'm ${lead.name}. ${lead.context}` };
     setMessages([opener]);
     setStep("chat");
