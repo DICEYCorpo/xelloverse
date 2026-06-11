@@ -10,28 +10,33 @@ const config: Config = {
     extend: {
       colors: {
         xello: {
-          bg: "#080808",
-          card: "#0E0E0E",
-          border: "#1C1C1C",
+          bg: "#050505",
+          surface: "#0C0C0C",
+          "surface-2": "#111111",
           orange: "#F97316",
           "orange-bright": "#FB923C",
           "orange-dim": "#EA580C",
           text: "#FAFAFA",
-          muted: "#5A5A5A",
-          "muted-light": "#888888",
+          "text-2": "#A3A3A3",
+          muted: "#636363",
+        },
+      },
+      borderColor: {
+        DEFAULT: "rgba(255,255,255,0.08)",
+        xello: {
+          DEFAULT: "rgba(255,255,255,0.08)",
+          strong: "rgba(255,255,255,0.14)",
         },
       },
       fontFamily: {
-        mono: ["'JetBrains Mono'", "monospace"],
-        sans: ["'Inter'", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-grotesk)", "var(--font-inter)", "sans-serif"],
+        mono: ["var(--font-jetbrains)", "monospace"],
       },
       animation: {
-        "float-orb": "floatOrb 10s ease-in-out infinite",
-        "float-orb-2": "floatOrb2 14s ease-in-out infinite",
-        marquee: "marquee 30s linear infinite",
-        "fade-up": "fadeUp 0.8s ease-out forwards",
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        blink: "blink 1.2s step-end infinite",
+        "float-orb": "floatOrb 12s ease-in-out infinite",
+        "float-orb-2": "floatOrb2 16s ease-in-out infinite",
+        marquee: "marquee 36s linear infinite",
       },
       keyframes: {
         floatOrb: {
@@ -47,14 +52,6 @@ const config: Config = {
         marquee: {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
-        },
-        fadeUp: {
-          from: { opacity: "0", transform: "translateY(28px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        blink: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0" },
         },
       },
     },

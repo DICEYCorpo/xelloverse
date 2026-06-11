@@ -101,7 +101,7 @@ export default function ChatWidget({ onClose }: ChatWidgetProps) {
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full sm:max-w-2xl h-[90vh] sm:h-[80vh] bg-[#080808] border border-[#1C1C1C] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl shadow-orange-900/10 animate-[slideUp_0.4s_ease-out_forwards]"
+      <div className="relative w-full sm:max-w-2xl h-[92dvh] sm:h-[80vh] bg-[#080808] border border-[#1C1C1C] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl shadow-orange-900/10 animate-[slideUp_0.4s_ease-out_forwards]"
         style={{ animation: "slideUp 0.4s cubic-bezier(0.16,1,0.3,1) forwards" }}
       >
         <style>{`@keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }`}</style>
@@ -150,7 +150,7 @@ export default function ChatWidget({ onClose }: ChatWidgetProps) {
                   className="w-full bg-[#0E0E0E] border border-[#1C1C1C] rounded-xl px-4 py-3 text-sm text-[#FAFAFA] placeholder-[#5A5A5A] focus:outline-none focus:border-[#F97316]/40 transition-colors resize-none"
                 />
                 {leadError && <p className="text-red-400 text-xs">{leadError}</p>}
-                <button type="submit" className="w-full bg-[#F97316] hover:bg-[#FB923C] text-black font-semibold py-3 rounded-xl text-sm transition-colors">
+                <button type="submit" className="w-full bg-[#F97316] hover:bg-[#FB923C] text-black font-semibold py-3 rounded-full text-sm transition-all hover:shadow-[0_0_30px_rgba(249,115,22,0.3)]">
                   Start the conversation →
                 </button>
               </form>
@@ -206,7 +206,11 @@ export default function ChatWidget({ onClose }: ChatWidgetProps) {
               <div ref={messagesEndRef} />
             </div>
 
-            <form onSubmit={sendMessage} className="px-4 pb-4 pt-2 border-t border-[#1C1C1C] flex gap-2 flex-shrink-0">
+            <form
+              onSubmit={sendMessage}
+              className="px-4 pt-2 border-t border-[#1C1C1C] flex gap-2 flex-shrink-0"
+              style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
+            >
               <textarea
                 ref={inputRef} value={input}
                 onChange={(e) => setInput(e.target.value)}
